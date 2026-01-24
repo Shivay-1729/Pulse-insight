@@ -1,18 +1,20 @@
 package com.pulseInsight.service.impl;
 
-import com.pi.nsight.dto.responseModel.BookingResponse;
-import com.pi.nsight.entity.BookingEntity;
-import com.pi.nsight.entity.CustomerEntity;
-import com.pi.nsight.entity.PackageEntity;
-import com.pi.nsight.entity.TestEntity;
-import com.pi.nsight.exception.ErrorConstant;
-import com.pi.nsight.exception.pulseexceptions.PulseInsightBookingException;
-import com.pi.nsight.exception.pulseexceptions.PulseInsightCustomerException;
-import com.pi.nsight.repository.BookingRepository;
-import com.pi.nsight.repository.CustomerRepository;
-import com.pi.nsight.repository.PackageRepository;
-import com.pi.nsight.repository.TestRepository;
-import com.pi.nsight.service.BookingService;
+
+import com.pulseInsight.dto.responseModel.BookingResponse;
+import com.pulseInsight.entity.BookingEntity;
+import com.pulseInsight.entity.CustomerEntity;
+import com.pulseInsight.entity.PackageEntity;
+import com.pulseInsight.entity.TestEntity;
+import com.pulseInsight.exception.ErrorConstant;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightBookingException;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightCustomerException;
+import com.pulseInsight.repository.BookingRepository;
+import com.pulseInsight.repository.CustomerRepository;
+import com.pulseInsight.repository.PackageRepository;
+import com.pulseInsight.repository.TestRepository;
+import com.pulseInsight.service.BookingService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +23,7 @@ import java.util.Optional;
 
 
 @Service
-//@Scope("request")
+@Slf4j
 public class BookingServiceImpl implements BookingService {
 
     @Autowired
@@ -37,7 +39,7 @@ public class BookingServiceImpl implements BookingService {
 
     public BookingServiceImpl(CustomerRepository customerRepo){
         this.customerRepo=customerRepo;
-        System.out.println ("BookingServiceImpl object created ");
+        log.info("BookingServiceImpl object created");
     }
 
     @Override
@@ -62,7 +64,7 @@ public class BookingServiceImpl implements BookingService {
             bookingRepo.delete (booking);
             return "Deleted";
         }
-        throw new PulseInsightBookingException (ErrorConstant.BOOKING_ERROR);
+        throw new PulseInsightBookingException(ErrorConstant.BOOKING_ERROR);
     }
 
     @Override
@@ -80,11 +82,11 @@ public class BookingServiceImpl implements BookingService {
              return bookingEntities.stream ()
                      .map (BookingResponse::new).toList ();
         }
-        throw new PulseInsightCustomerException (ErrorConstant.CUSTOMER_ERROR);
+        throw new PulseInsightCustomerException(ErrorConstant.CUSTOMER_ERROR);
     }
 
     @Override
-    public BookingResponse saveBookingTest(Long customerId,Long testId) {
+    public BookingResponse saveBookingTest(Long customerId, Long testId) {
         Optional<CustomerEntity> customerEntityOptional = customerRepo.findById (customerId);
         Optional<TestEntity> testEntityOptional = testRepo.findById (testId);
         if(testEntityOptional.isPresent () && customerEntityOptional.isPresent ()){

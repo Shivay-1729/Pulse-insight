@@ -42,8 +42,8 @@ public class CustomerEntity {
     )
     private List<PackageEntity> packages;
 
-    @OneToMany(mappedBy = "customer")
-    private Set<BookingEntity> bookings;
+    @OneToMany(mappedBy = "customer",cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<BookingEntity> bookings;
 
 
     public CustomerEntity(){}

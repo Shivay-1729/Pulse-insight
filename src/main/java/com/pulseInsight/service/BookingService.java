@@ -1,6 +1,8 @@
 package com.pulseInsight.service;
 
-import com.pi.nsight.dto.responseModel.BookingResponse;
+
+
+import com.pulseInsight.dto.responseModel.BookingResponse;
 
 import java.util.List;
 

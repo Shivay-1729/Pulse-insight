@@ -1,11 +1,14 @@
 package com.pulseInsight.service;
 
-import com.pi.nsight.dto.responseModel.JwtToken;
+import com.pulseInsight.dto.requestModel.OtpRequestDto;
+import com.pulseInsight.dto.responseModel.JwtToken;
+
+import java.io.IOException;
 
 public interface JwtService {
 
-    void generateLoginOtp(String mobileNumber,String email);
+    void generateLoginOtp(OtpRequestDto otpRequestDto) throws IOException, InterruptedException;
 
-    JwtToken generateJwtToken(String mobileNumber,String otp,String email,String ipAddress);
+    JwtToken generateJwtToken(String mobileNumber, String otp, String email, String ipAddress);
 
 }

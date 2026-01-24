@@ -1,13 +1,13 @@
 package com.pulseInsight.service.impl;
 
-import com.pi.nsight.dto.requestModel.RequestEmployee;
-import com.pi.nsight.dto.responseModel.ResponseEmployee;
-import com.pi.nsight.dto.updateModel.UpdateEmployee;
-import com.pi.nsight.entity.EmployeeEntity;
-import com.pi.nsight.exception.ErrorConstant;
-import com.pi.nsight.exception.pulseexceptions.PulseInsightEmployeeException;
-import com.pi.nsight.repository.EmployeeRepository;
-import com.pi.nsight.service.EmployeeService;
+import com.pulseInsight.dto.requestModel.RequestEmployee;
+import com.pulseInsight.dto.responseModel.ResponseEmployee;
+import com.pulseInsight.dto.updateModel.UpdateEmployee;
+import com.pulseInsight.entity.EmployeeEntity;
+import com.pulseInsight.exception.ErrorConstant;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightEmployeeException;
+import com.pulseInsight.repository.EmployeeRepository;
+import com.pulseInsight.service.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,71 +23,55 @@ public class EmployeeServiceImpl implements EmployeeService {
     public List<ResponseEmployee> getAllEmployee() {
         List<EmployeeEntity> employeeEntities = employeeRepo.findAll ();
         return employeeEntities.stream ()
-                .map (employee -> {
-                    return new ResponseEmployee (employee);
-                })
+                .map (ResponseEmployee::new)
                 .toList ();
-//        List<ResponseEmployee> responseEmployees = new ArrayList<> ();
-//
-//        for(EmployeeEntity employee:employeeEntities){
-//            ResponseEmployee responseEmployee = new ResponseEmployee (employee);
-//            responseEmployees.add(responseEmployee);
-//        }
-//        return responseEmployees;
+
     }
 
     @Override
     public ResponseEmployee addEmployee(RequestEmployee request) {
         Optional<EmployeeEntity> employeeEntityOptional = employeeRepo.findByEmail(request.getEmail ());
 
-        if(!employeeEntityOptional.isPresent ()){
+        if(employeeEntityOptional.isEmpty()){
             EmployeeEntity employeeEntity = new EmployeeEntity (request);
             return new ResponseEmployee (employeeRepo.save (employeeEntity));
         }
-        else{
-            throw new PulseInsightEmployeeException (ErrorConstant.EMPLOYEE_ERROR);
-        }
+
+            throw new PulseInsightEmployeeException(ErrorConstant.EMPLOYEE_ERROR);
+
     }
 
     @Override
     public ResponseEmployee updateEmployee(UpdateEmployee updateEmployee) {
-        Optional<EmployeeEntity> employeeEntityOptional = employeeRepo.findByEmail (updateEmployee.getEmail ());
-        if(employeeEntityOptional.isPresent ()){
-            boolean flag = false;
-            EmployeeEntity employee = employeeEntityOptional.get ();
+
+        EmployeeEntity employee = employeeRepo.findByEmail (updateEmployee.getEmail ())
+                .orElseThrow(() ->new PulseInsightEmployeeException (ErrorConstant.EMPLOYEE_ERROR) );
+
+
+
             if(updateEmployee.getDepartment () != null && !updateEmployee.getDepartment ().isEmpty ()){
                 employee.setDepartment (updateEmployee.getDepartment ());
-                flag = true;
+
             }
             if(updateEmployee.getCreatedAt () != null && updateEmployee.getCreatedAt().isAfter(employee.getCreatedAt())){
                  employee.setCreatedAt (updateEmployee.getCreatedAt ());
-                 flag = true;
+
             }
 
-            if(flag){
                 return new ResponseEmployee (employeeRepo.save (employee));
-            }
-            else{
-                return new ResponseEmployee (employee);
-            }
-        }
-        else{
-            throw new PulseInsightEmployeeException (ErrorConstant.EMPLOYEE_ERROR);
-        }
+
+
+
     }
 
     @Override
     public void deleteEmployee(String email, String status) {
-        Optional<EmployeeEntity> employeeEntityOptional = employeeRepo.findByEmail (email);
+        EmployeeEntity employee = employeeRepo.findByEmail (email)
+                .orElseThrow(() -> new PulseInsightEmployeeException (ErrorConstant.EMPLOYEE_ERROR));
 
-        if(employeeEntityOptional.isPresent ()){
-            EmployeeEntity employee = employeeEntityOptional.get ();
             employee.setStatus (status);
             employeeRepo.save (employee);
-        }
-        else{
-            throw new PulseInsightEmployeeException (ErrorConstant.EMPLOYEE_ERROR);
-        }
+
 
     }
 }

@@ -1,9 +1,14 @@
 package com.pulseInsight.config;
 
 
+import com.pulseInsight.entity.CustomerEntity;
+import com.pulseInsight.exception.ErrorConstant;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightException;
+import com.pulseInsight.repository.CustomerRepository;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +18,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 import java.lang.reflect.Method;
 import java.util.Optional;
-
+@Slf4j
 @Component
 public class CustomInterceptor implements HandlerInterceptor {
     @Autowired
@@ -23,7 +28,7 @@ public class CustomInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
                              Object handler) throws Exception {
-        System.out.println("Pre Handle logic here");
+        log.info("pre Handle logic here");
 
         String uri = request.getRequestURI();
         if (uri.startsWith("/v3/api-docs") || uri.startsWith("/swagger-ui") || uri.equals("/swagger-ui.html")) {
@@ -33,10 +38,11 @@ public class CustomInterceptor implements HandlerInterceptor {
         logger.info("Handler class: {}", handler.getClass().getName());
         if (handler instanceof HandlerMethod) {
             Method method = ((HandlerMethod) handler).getMethod();
+
             NotSecure annotation = method.getAnnotation(NotSecure.class);
             if (annotation != null) {
                 String action = annotation.value();
-                System.out.println("Tracking action:"+action);
+                log.info("Tracking action:"+action);
 
                 // You can log, audit, or trigger custom logic here
                 return true;
@@ -60,7 +66,7 @@ public class CustomInterceptor implements HandlerInterceptor {
                 return true;
             }
         }
-        throw new PulseInsightException (ErrorConstant.RESOURCE_ERROR);
+        throw new PulseInsightException(ErrorConstant.RESOURCE_ERROR);
     }
 
 //    @Override

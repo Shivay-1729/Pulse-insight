@@ -1,11 +1,13 @@
 package com.pulseInsight.service;
 
-import com.pi.nsight.dto.requestModel.PackageTestRequest;
-import com.pi.nsight.dto.requestModel.RequestPackage;
-import com.pi.nsight.dto.responseModel.ResponsePackage;
-import com.pi.nsight.dto.updateModel.UpdatePackage;
-import com.pi.nsight.entity.BookingEntity;
-import com.pi.nsight.entity.TestEntity;
+
+
+import com.pulseInsight.dto.requestModel.PackageTestRequest;
+import com.pulseInsight.dto.requestModel.RequestPackage;
+import com.pulseInsight.dto.responseModel.ResponsePackage;
+import com.pulseInsight.dto.updateModel.UpdatePackage;
+import com.pulseInsight.entity.BookingEntity;
+import com.pulseInsight.entity.TestEntity;
 
 import java.util.List;
 import java.util.Map;

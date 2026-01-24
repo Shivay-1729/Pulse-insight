@@ -1,24 +1,30 @@
 package com.pulseInsight.service.impl;
 
-import com.pi.nsight.config.JwtUtil;
-import com.pi.nsight.dto.responseModel.JwtToken;
-import com.pi.nsight.entity.CustomerEntity;
-import com.pi.nsight.entity.UserOtpEntity;
-import com.pi.nsight.exception.ErrorConstant;
-import com.pi.nsight.exception.pulseexceptions.PulseInsightCustomerException;
-import com.pi.nsight.exception.pulseexceptions.PulseInsightMobileNoExceptions;
-import com.pi.nsight.exception.pulseexceptions.PulseInsightOtpNotFoundException;
-import com.pi.nsight.repository.CustomerRepository;
-import com.pi.nsight.repository.OtpRepository;
-import com.pi.nsight.service.CustomerService;
-import com.pi.nsight.service.EmailService;
-import com.pi.nsight.service.JwtService;
+
+import com.pulseInsight.config.JwtUtil;
+import com.pulseInsight.dto.requestModel.OtpRequestDto;
+import com.pulseInsight.dto.responseModel.JwtToken;
+import com.pulseInsight.entity.CustomerEntity;
+import com.pulseInsight.entity.UserOtpEntity;
+import com.pulseInsight.exception.ErrorConstant;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightCustomerException;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightMobileNoExceptions;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightOtpNotFoundException;
+import com.pulseInsight.repository.CustomerRepository;
+import com.pulseInsight.repository.OtpRepository;
+import com.pulseInsight.service.CustomerService;
+import com.pulseInsight.service.EmailService;
+import com.pulseInsight.service.JwtService;
+import com.pulseInsight.service.SmsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.Random;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 @Service
 public class JwtServiceImpl implements JwtService {
@@ -34,11 +40,16 @@ public class JwtServiceImpl implements JwtService {
 
     @Autowired
     private CustomerRepository customerRepo;
-    @Override
-    public void generateLoginOtp(String mobileNumber,String email) {
 
-        if ((mobileNumber != null && mobileNumber.length () == 10) || email != null && !email.isEmpty ()) {
-            Optional<UserOtpEntity> userOtpEntityOptional = otpRepo.findByMobileNo (mobileNumber);
+    @Autowired
+    private SmsService smsService;
+    @Override
+    public void generateLoginOtp(OtpRequestDto otpRequestDto) throws IOException, InterruptedException {
+
+        if ((otpRequestDto.getMobile() != null && otpRequestDto.getMobile().length () == 10) || otpRequestDto.getEmail() != null && !otpRequestDto.getEmail().isEmpty ()) {
+
+            ExecutorService executorService = Executors.newFixedThreadPool(2);
+            Optional<UserOtpEntity> userOtpEntityOptional = otpRepo.findByMobileNo (otpRequestDto.getMobile());
             if (userOtpEntityOptional.isEmpty ()) {
                 Random random = new Random ();
                 String otp = String.valueOf (random.nextInt (900000) + 100000);
@@ -46,8 +57,12 @@ public class JwtServiceImpl implements JwtService {
                 String subject = "Your OTP Code";
                 String body = "Your OTP is: " + otp + "\nIt will expire in 3 minutes.";
 
-                emailService.sendSimpleEmail (email,subject,body);
-                UserOtpEntity userOtpEntity = new UserOtpEntity (mobileNumber, otp);
+                executorService.submit(() -> {
+                    emailService.sendSimpleEmail (otpRequestDto.getEmail(),subject,body);
+                });
+
+               // smsService.sendOtp(mobileNumber, otp);
+                UserOtpEntity userOtpEntity = new UserOtpEntity (otpRequestDto.getMobile(), otp);
 
                 otpRepo.save (userOtpEntity);
 
@@ -62,25 +77,26 @@ public class JwtServiceImpl implements JwtService {
                 String subject = "Your OTP Code";
                 String body = "Your OTP is: " + otp + "\nIt will expire in 3 minutes.";
 
-                emailService.sendSimpleEmail (email,subject,body);
+                emailService.sendSimpleEmail (otpRequestDto.getEmail(),subject,body);
                 otpRepo.save (userOtpEntity);
             }
         } else {
-            throw new PulseInsightMobileNoExceptions (ErrorConstant.MOBILE_NUMBER_ERROR);
+            throw new PulseInsightMobileNoExceptions(ErrorConstant.MOBILE_NUMBER_ERROR);
         }
         // mobile
 
     }
 
     @Override
-    public JwtToken generateJwtToken(String mobileNumber, String otp,String email,String ipAddress) {
+    public JwtToken generateJwtToken(String mobileNumber, String otp, String email, String ipAddress) {
         if (otp != null && otp.length () == 6) {
 
             Optional<UserOtpEntity> userOtpEntityOptional = otpRepo.findByMobileNo (mobileNumber);
             if(userOtpEntityOptional.isPresent ()) {
                 UserOtpEntity userOtpEntity = userOtpEntityOptional.get ();
+
                 if(blockStatus (userOtpEntity.getBlockStatus ())){
-                    throw new PulseInsightOtpNotFoundException (ErrorConstant.USER_BLOCKED);
+                    throw new PulseInsightOtpNotFoundException(ErrorConstant.USER_BLOCKED);
                 }
                 expiryTime (userOtpEntity.getExpiryDate ());
                 String savedOtp = userOtpEntity.getOtp ();
@@ -97,7 +113,7 @@ public class JwtServiceImpl implements JwtService {
 
                     }
                     else {
-                        throw new PulseInsightCustomerException (ErrorConstant.CUSTOMER_ERROR);
+                        throw new PulseInsightCustomerException(ErrorConstant.CUSTOMER_ERROR);
                     }
 
                     return jwtToken;
@@ -132,9 +148,9 @@ public class JwtServiceImpl implements JwtService {
         LocalDateTime currentTime = LocalDateTime.now ();
          if(block != null && currentTime.isBefore (block)){
              return true;
-         }else{
-             return false;
          }
+             return false;
+
     }
 }
 

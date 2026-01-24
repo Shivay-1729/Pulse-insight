@@ -22,16 +22,16 @@ public class BookingEntity {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-    @ManyToOne
-    @JoinColumn(name = "customer_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id",referencedColumnName = "id")
     private CustomerEntity customer;
 
-    @ManyToOne
-    @JoinColumn(name = "test_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "test_id",referencedColumnName = "id")
     private TestEntity test;
 
-    @ManyToOne
-    @JoinColumn(name = "package_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "package_id",referencedColumnName = "id")
     private PackageEntity aPackage;
 
 

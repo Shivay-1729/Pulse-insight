@@ -42,4 +42,8 @@ public class EmployeeEntity {
         this.status = request.getStatus();
         this.mobileNo = request.getMobileNo ();
     }
+
+    public EmployeeEntity() {
+
+    }
 }

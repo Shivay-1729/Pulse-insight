@@ -1,3 +1,22 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /pulse-service
 spring:
   application:
     name: PulseInsight
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 3600000
+
+  datasource:
+    url: "jdbc:mysql://localhost:3306/pulse_insight?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true"
+    username: root
+    password: root
+  jpa:
+    database: mysql
+    generate-ddl: false
+    hibernate:
+      ddl-auto: update
+      dialect: org.hibernate.dialect.MySQL5InnoDBDialect
+    show-sql: true

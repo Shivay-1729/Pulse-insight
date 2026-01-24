@@ -1,8 +1,10 @@
 package com.pulseInsight.service;
 
-import com.pi.nsight.dto.requestModel.RequestTest;
-import com.pi.nsight.dto.responseModel.ResponseTest;
-import com.pi.nsight.dto.updateModel.UpdateTest;
+
+
+import com.pulseInsight.dto.requestModel.RequestTest;
+import com.pulseInsight.dto.responseModel.ResponseTest;
+import com.pulseInsight.dto.updateModel.UpdateTest;
 
 import java.util.List;
 

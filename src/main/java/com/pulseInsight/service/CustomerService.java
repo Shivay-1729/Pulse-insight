@@ -1,8 +1,10 @@
 package com.pulseInsight.service;
 
-import com.pi.nsight.dto.responseModel.ResponseCustomer;
-import com.pi.nsight.dto.updateModel.UpdateCustomer;
-import com.pi.nsight.entity.BookingEntity;
+
+
+import com.pulseInsight.dto.responseModel.ResponseCustomer;
+import com.pulseInsight.dto.updateModel.UpdateCustomer;
+import com.pulseInsight.entity.BookingEntity;
 
 import java.util.List;
 import java.util.Map;

@@ -1,12 +1,12 @@
 package com.pulseInsight.service.impl;
 
-import com.pi.nsight.dto.requestModel.RequestTest;
-import com.pi.nsight.dto.responseModel.ResponseTest;
-import com.pi.nsight.dto.updateModel.UpdateTest;
-import com.pi.nsight.entity.TestEntity;
-import com.pi.nsight.exception.pulseexceptions.PulseInsightException;
-import com.pi.nsight.repository.TestRepository;
-import com.pi.nsight.service.TestService;
+import com.pulseInsight.dto.requestModel.RequestTest;
+import com.pulseInsight.dto.responseModel.ResponseTest;
+import com.pulseInsight.dto.updateModel.UpdateTest;
+import com.pulseInsight.entity.TestEntity;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightException;
+import com.pulseInsight.repository.TestRepository;
+import com.pulseInsight.service.TestService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -43,7 +43,7 @@ public class TestServiceImpl implements TestService {
             return new ResponseTest (savedTest);
         }
         else{
-            throw  new PulseInsightException ("100","Test is already Present");
+            throw  new PulseInsightException("100","Test is already Present");
         }
 
     }

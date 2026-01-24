@@ -1,7 +1,7 @@
 package com.pulseInsight.service.impl;
 
-import com.pi.nsight.dto.requestModel.Post;
-import com.pi.nsight.service.ApiService;
+import com.pulseInsight.dto.requestModel.Post;
+import com.pulseInsight.service.ApiService;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;

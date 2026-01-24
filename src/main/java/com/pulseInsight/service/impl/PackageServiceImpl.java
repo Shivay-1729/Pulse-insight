@@ -1,16 +1,17 @@
 package com.pulseInsight.service.impl;
 
-import com.pi.nsight.dto.requestModel.PackageTestRequest;
-import com.pi.nsight.dto.requestModel.RequestPackage;
-import com.pi.nsight.dto.responseModel.ResponsePackage;
-import com.pi.nsight.dto.updateModel.UpdatePackage;
-import com.pi.nsight.entity.BookingEntity;
-import com.pi.nsight.entity.PackageEntity;
-import com.pi.nsight.entity.TestEntity;
-import com.pi.nsight.exception.pulseexceptions.PulseInsightException;
-import com.pi.nsight.repository.PackageRepository;
-import com.pi.nsight.repository.TestRepository;
-import com.pi.nsight.service.PackageService;
+
+import com.pulseInsight.dto.requestModel.PackageTestRequest;
+import com.pulseInsight.dto.requestModel.RequestPackage;
+import com.pulseInsight.dto.responseModel.ResponsePackage;
+import com.pulseInsight.dto.updateModel.UpdatePackage;
+import com.pulseInsight.entity.BookingEntity;
+import com.pulseInsight.entity.PackageEntity;
+import com.pulseInsight.entity.TestEntity;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightException;
+import com.pulseInsight.repository.PackageRepository;
+import com.pulseInsight.repository.TestRepository;
+import com.pulseInsight.service.PackageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -51,7 +52,7 @@ public class PackageServiceImpl implements PackageService {
             return new ResponsePackage (packageRepo.save (packageEntity));
         }
         else{
-            throw new PulseInsightException ("500","Package is Already Present");
+            throw new PulseInsightException("500","Package is Already Present");
         }
     }
 

@@ -1,13 +1,14 @@
 package com.pulseInsight.service.impl;
 
-import com.pi.nsight.dto.responseModel.ResponseCustomer;
-import com.pi.nsight.dto.updateModel.UpdateCustomer;
-import com.pi.nsight.entity.BookingEntity;
-import com.pi.nsight.entity.CustomerEntity;
-import com.pi.nsight.exception.ErrorConstant;
-import com.pi.nsight.exception.pulseexceptions.PulseInsightException;
-import com.pi.nsight.repository.CustomerRepository;
-import com.pi.nsight.service.CustomerService;
+
+import com.pulseInsight.dto.responseModel.ResponseCustomer;
+import com.pulseInsight.dto.updateModel.UpdateCustomer;
+import com.pulseInsight.entity.BookingEntity;
+import com.pulseInsight.entity.CustomerEntity;
+import com.pulseInsight.exception.ErrorConstant;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightException;
+import com.pulseInsight.repository.CustomerRepository;
+import com.pulseInsight.service.CustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -28,14 +29,7 @@ public class CustomerServiceImpl implements CustomerService {
 
       return   customerEntities.stream ()
                 .map (ResponseCustomer::new).collect (Collectors.toList ());
-//        List<ResponseCustomer> customerList = new ArrayList<> ();
-//
-//        for (CustomerEntity customerEntity : customerEntities) {
-//            ResponseCustomer res = new ResponseCustomer (customerEntity);
-//            customerList.add (res);
-//        }
-//
-//        return customerList;
+
     }
 
     @Override
@@ -70,7 +64,7 @@ public class CustomerServiceImpl implements CustomerService {
             }
         }
         else {
-            throw new PulseInsightException (ErrorConstant.GENERAL_ERROR.getCode (),ErrorConstant.GENERAL_ERROR.getMsg ());
+            throw new PulseInsightException(ErrorConstant.GENERAL_ERROR.getCode (),ErrorConstant.GENERAL_ERROR.getMsg ());
         }
     }
 

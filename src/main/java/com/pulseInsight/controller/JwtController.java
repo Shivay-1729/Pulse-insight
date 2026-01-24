@@ -2,27 +2,31 @@ package com.pulseInsight.controller;
 
 
 import com.pulseInsight.config.NotSecure;
+import com.pulseInsight.dto.requestModel.OtpRequestDto;
 import com.pulseInsight.service.JwtService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/api")
+@CrossOrigin(
+        origins = "http://localhost:3000",
+        allowCredentials = "true"
+)
 public class JwtController {
 
     @Autowired
     private JwtService jwtService;
 
 
-    @GetMapping("/geneOtp/{mobileNumber}/{email}")
+    @PostMapping("/genOTP")
     @NotSecure
-    public String generateLoginOtp(@PathVariable(name = "mobileNumber") String mobileNumber, @PathVariable(name = "email") String email){
-        jwtService.generateLoginOtp(mobileNumber,email);
+    public String generateLoginOtp(@RequestBody OtpRequestDto otpRequestDto) throws IOException, InterruptedException {
+        jwtService.generateLoginOtp(otpRequestDto);
         return "OTP generated Successfully";
     }
 

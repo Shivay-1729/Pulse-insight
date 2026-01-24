@@ -1,6 +1,7 @@
 package com.pulseInsight.dto.responseModel;
 
-import com.pi.nsight.entity.TestEntity;
+
+import com.pulseInsight.entity.TestEntity;
 import lombok.Getter;
 import lombok.Setter;
 
