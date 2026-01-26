@@ -6,7 +6,6 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Set;
 
 @Entity
 @Table(name = "customer")
@@ -34,28 +33,23 @@ public class CustomerEntity {
     private String loginIp;
 
     @ManyToMany
-    @JoinTable(
-            name = "customer_package",
-            joinColumns = @JoinColumn(name = "customer_id"),
-            inverseJoinColumns = @JoinColumn(name = "package_id")
+    @JoinTable(name = "customer_package", joinColumns = @JoinColumn(name = "customer_id"), inverseJoinColumns = @JoinColumn(name = "package_id")
 
     )
     private List<PackageEntity> packages;
 
-    @OneToMany(mappedBy = "customer",cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<BookingEntity> bookings;
 
+    public CustomerEntity() {
+    }
 
-    public CustomerEntity(){}
-
-
-    public CustomerEntity(String mobileNo,String email,String status,String loginIp){
+    public CustomerEntity(String mobileNo, String email, String status, String loginIp) {
         this.mobileNo = mobileNo;
         this.status = status;
         this.createdAt = LocalDateTime.now();
         this.email = email;
         this.loginIp = loginIp;
     }
-
 
 }

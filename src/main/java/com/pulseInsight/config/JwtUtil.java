@@ -3,12 +3,10 @@ package com.pulseInsight.config;
 import com.pulseInsight.entity.CustomerEntity;
 import com.pulseInsight.exception.ErrorConstant;
 import com.pulseInsight.exception.pulseexceptions.PulseInsightAuthException;
-import com.pulseInsight.repository.CustomerRepository;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
@@ -29,7 +27,7 @@ public class JwtUtil {
 
     private static String secretKey;
 
-    @Value("${jwt.secret}")
+    @Value("${JWT_SECRET}")
     public void setSecretKey(String secretKey) {
         JwtUtil.secretKey = secretKey;
     }
@@ -37,9 +35,6 @@ public class JwtUtil {
     private static SecretKey getSignKey() {
         return Keys.hmacShaKeyFor(secretKey.getBytes());
     }
-
-    @Autowired
-    private CustomerRepository customerRepo;
 
     public static String generateToken(CustomerEntity customer, String ipAddress) {
         return Jwts.builder()

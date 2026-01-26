@@ -1,6 +1,5 @@
 package com.pulseInsight.config;
 
-
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,17 +16,15 @@ public class CustomFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
-                                    HttpServletResponse response,
-                                    FilterChain filterChain) throws ServletException, IOException {
-        String token = JwtUtil.extractToken (request);
-        //Claims claims = JwtUtil.extractAllClaims (token);
+            HttpServletResponse response,
+            FilterChain filterChain) throws ServletException, IOException {
 
-       // String userId = claims.getSubject();
-        
-//        if (!userId.equals()) {
-//            throw new SecurityException("Token does not match user");
-//        }
-        log.info ("request url :: {}",request.getRequestURL ());
+        // String userId = claims.getSubject();
+
+        // if (!userId.equals()) {
+        // throw new SecurityException("Token does not match user");
+        // }
+        log.info("request url :: {}", request.getRequestURL());
         filterChain.doFilter(request, response);
 
     }
