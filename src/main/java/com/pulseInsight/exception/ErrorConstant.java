@@ -14,10 +14,13 @@ public enum ErrorConstant {
     USER_BLOCKED("ERR006","User is blocked"),
     OTP_EXPIRED("ERR007","otp is expired"),
     SOMETHING_MISSING("ERR008","Something missing"),
+    PACKAGE_Error("ERR0014","Package is not Found"),
     BOOKING_ERROR("ERR009","Booking not found"),
     CUSTOMER_ERROR("ERR0010","Customer is not found"),
     RESOURCE_ERROR("ERR0011","api not fount"),
-    EMPLOYEE_ERROR("ERR0012","Employee not found");
+    EMPLOYEE_ERROR("ERR0012","Employee not found"),
+    TOKEN_EXPIRED("ERR0013","Token is Expired"),
+    TEST_ERROR("ERR0015","Test not Found");
 
     private String code;
     private String msg;

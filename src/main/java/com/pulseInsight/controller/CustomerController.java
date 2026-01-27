@@ -4,6 +4,7 @@ import com.pulseInsight.dto.responseModel.ResponseCustomer;
 import com.pulseInsight.dto.updateModel.UpdateCustomer;
 import com.pulseInsight.entity.BookingEntity;
 import com.pulseInsight.service.CustomerService;
+import com.pulseInsight.vo.PulseResponseDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,30 +13,31 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/v1/customer")
 public class CustomerController {
     @Autowired
     private CustomerService service;
 
-    @GetMapping("/customer")
-    public List<ResponseCustomer> getAllCustomers(){
-        return service.getAllCustomer();
+    @GetMapping("fetch")
+    public ResponseEntity<PulseResponseDto> getAllCustomers(){
+        return PulseResponseDto.success(service.getAllCustomer());
     }
 
 
-   @PutMapping("/customer")
-    public ResponseEntity<ResponseCustomer> updateCustomer(@RequestBody UpdateCustomer update){
-        return ResponseEntity.ok (service.updateCustomer(update));
+   @PutMapping("update")
+    public ResponseEntity<PulseResponseDto> updateCustomer(@RequestBody UpdateCustomer update){
+        return PulseResponseDto.success(service.updateCustomer(update));
     }
 
-    @DeleteMapping("/customer")
-    public void deleteCustomer(@RequestParam Long id,@RequestParam String status){
+    @DeleteMapping("delete")
+    public ResponseEntity<PulseResponseDto> deleteCustomer(@RequestParam Long id,@RequestParam String status){
         service.deleteCustomer(id,status);
+        return PulseResponseDto.success();
     }
 
-    @GetMapping("/customer/bookings")
-     public ResponseEntity<Map<Long,List<BookingEntity>>> getBookingsById(){
-        return ResponseEntity.ok (service.getBookingsAndCustomer());
+    @GetMapping("bookings")
+     public ResponseEntity<PulseResponseDto> getBookingsById(){
+        return PulseResponseDto.success(service.getBookingsAndCustomer());
      }
 
 }

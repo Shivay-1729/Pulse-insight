@@ -9,6 +9,8 @@ import com.pulseInsight.entity.TestEntity;
 import com.pulseInsight.exception.ErrorConstant;
 import com.pulseInsight.exception.pulseexceptions.PulseInsightBookingException;
 import com.pulseInsight.exception.pulseexceptions.PulseInsightCustomerException;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightException;
+import com.pulseInsight.exception.pulseexceptions.PulseInsightTestException;
 import com.pulseInsight.repository.BookingRepository;
 import com.pulseInsight.repository.CustomerRepository;
 import com.pulseInsight.repository.PackageRepository;
@@ -37,6 +39,7 @@ public class BookingServiceImpl implements BookingService {
     private final CustomerRepository customerRepo;
 
 
+    @Autowired
     public BookingServiceImpl(CustomerRepository customerRepo){
         this.customerRepo=customerRepo;
         log.info("BookingServiceImpl object created");
@@ -44,58 +47,49 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public BookingResponse saveBookingPackage(Long customerId, Long packageId) {
-       Optional<CustomerEntity> customerEntityOptional = customerRepo.findById (customerId);
-        Optional<PackageEntity> packageEntityOptional = packageRepo.findById (packageId);
-        if(packageEntityOptional.isPresent () && customerEntityOptional.isPresent ()){
-            PackageEntity packageEntity = packageEntityOptional.get ();
-            CustomerEntity customerEntity = customerEntityOptional.get ();
+       CustomerEntity customerEntity = customerRepo.findById (customerId).
+               orElseThrow(()-> new PulseInsightCustomerException(ErrorConstant.CUSTOMER_ERROR));
+        PackageEntity packageEntity= packageRepo.findById (packageId).
+                orElseThrow(() -> new PulseInsightException(ErrorConstant.PACKAGE_Error));
+
+
             BookingEntity bookingEntity = new BookingEntity (packageEntity,customerEntity);
             BookingEntity saved = bookingRepo.save (bookingEntity);
             return new BookingResponse (saved);
-        }
-   throw new PulseInsightBookingException (ErrorConstant.SOMETHING_MISSING);
+
+
     }
 
     @Override
-    public String deleteBooking(Long id) {
-        Optional<BookingEntity> bookingEntityOptional = bookingRepo.findById (id);
-        if(bookingEntityOptional.isPresent ()){
-            BookingEntity booking = bookingEntityOptional.get ();
-            bookingRepo.delete (booking);
-            return "Deleted";
-        }
-        throw new PulseInsightBookingException(ErrorConstant.BOOKING_ERROR);
+    public void deleteBooking(Long id) {
+        BookingEntity bookingEntity = bookingRepo.findById (id).
+                orElseThrow(()-> new PulseInsightBookingException(ErrorConstant.BOOKING_ERROR));
+            bookingRepo.delete (bookingEntity);
+
     }
 
     @Override
     public List<BookingResponse> getBookings(Long id) {
-        Optional<CustomerEntity> customerEntityOptional = customerRepo.findById (id);
-        if(customerEntityOptional.isPresent ()){
-            CustomerEntity customerEntity = customerEntityOptional.get ();
+        CustomerEntity customerEntity = customerRepo.findById (id).
+                orElseThrow(()-> new PulseInsightCustomerException(ErrorConstant.CUSTOMER_ERROR));
+
             List<BookingEntity> bookingEntities = customerEntity.getBookings ();
 
-
-//             for(BookingEntity booking: customerEntity.getBookings ()){
-//                 BookingResponse bookingResponse = new BookingResponse (booking);
-//                 bookingResponses.add (bookingResponse);
-//             }
              return bookingEntities.stream ()
                      .map (BookingResponse::new).toList ();
-        }
-        throw new PulseInsightCustomerException(ErrorConstant.CUSTOMER_ERROR);
+
     }
 
     @Override
     public BookingResponse saveBookingTest(Long customerId, Long testId) {
-        Optional<CustomerEntity> customerEntityOptional = customerRepo.findById (customerId);
-        Optional<TestEntity> testEntityOptional = testRepo.findById (testId);
-        if(testEntityOptional.isPresent () && customerEntityOptional.isPresent ()){
-            TestEntity testEntity = testEntityOptional.get ();
-            CustomerEntity customerEntity = customerEntityOptional.get ();
+        CustomerEntity customerEntity = customerRepo.findById (customerId)
+                .orElseThrow(()-> new PulseInsightCustomerException(ErrorConstant.CUSTOMER_ERROR));
+        TestEntity testEntity = testRepo.findById (testId).
+                orElseThrow(() -> new PulseInsightTestException(ErrorConstant.TEST_ERROR));
+
             BookingEntity bookingEntity = new BookingEntity (testEntity,customerEntity);
             return new BookingResponse (bookingRepo.save (bookingEntity));
-        }
-        throw new PulseInsightCustomerException (ErrorConstant.CUSTOMER_ERROR);
+
     }
 
 

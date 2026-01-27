@@ -16,5 +16,5 @@ public interface BookingService {
 
     BookingResponse saveBookingPackage(Long customerId, Long packageId);
 
-    String deleteBooking(Long id);
+    void deleteBooking(Long id);
 }

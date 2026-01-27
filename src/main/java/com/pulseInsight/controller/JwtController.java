@@ -4,6 +4,7 @@ package com.pulseInsight.controller;
 import com.pulseInsight.config.NotSecure;
 import com.pulseInsight.dto.requestModel.OtpRequestDto;
 import com.pulseInsight.service.JwtService;
+import com.pulseInsight.vo.PulseResponseDto;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -25,9 +26,9 @@ public class JwtController {
 
     @PostMapping("/genOTP")
     @NotSecure
-    public String generateLoginOtp(@RequestBody OtpRequestDto otpRequestDto) throws IOException, InterruptedException {
+    public ResponseEntity<PulseResponseDto> generateLoginOtp(@RequestBody OtpRequestDto otpRequestDto) throws IOException, InterruptedException {
         jwtService.generateLoginOtp(otpRequestDto);
-        return "OTP generated Successfully";
+        return PulseResponseDto.success();
     }
 
 
@@ -35,10 +36,11 @@ public class JwtController {
     @NotSecure
     public ResponseEntity<?> authOtp(HttpServletRequest request,
                                      @PathVariable(name = "mobileNumber") String mobileNumber,
-                                     @PathVariable(name = "otp") String otp, @PathVariable(name = "email") String email){
+                                     @PathVariable(name = "otp") String otp,
+                                     @PathVariable(name = "email") String email){
 
       String ipAddress=  request.getRemoteAddr ();
-       return ResponseEntity.ok(jwtService.generateJwtToken(mobileNumber,otp,email,ipAddress));
+       return PulseResponseDto.success(jwtService.generateJwtToken(mobileNumber,otp,email,ipAddress));
 //        JwtToken jwtToken=jwtService.generateJwtToken(mobileNumber,otp);
 //        return ResponseEntity.ok (new CustomResponse<> (true,jwtToken));
     }
